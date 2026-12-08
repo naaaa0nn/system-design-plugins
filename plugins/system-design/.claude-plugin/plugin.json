@@ -1,7 +1,7 @@
 {
   "name": "system-design",
   "version": "6.1.0",
-  "description": "要求、利用負荷、品質要求から根拠付きクラウドアーキテクチャを設計する",
+  "description": "要件と非機能要件を根拠付きで書き、その資料からクラウドのインフラ構成を設計する",
   "author": {
     "name": "NaoyaNakamori"
   },
@@ -11,8 +11,8 @@
   ],
   "interface": {
     "displayName": "システム設計",
-    "shortDescription": "要求からクラウド設計を根拠付きで組み立てる",
-    "longDescription": "要求、利用負荷、品質要求を分けて発見し、選定、比較、ADR、編集可能な構成図、追跡表を備えたクラウド設計へつなげます。",
+    "shortDescription": "要件と非機能要件から、クラウドの構成を根拠付きで決める",
+    "longDescription": "discover-requirements は、要件と非機能要件の資料を、事実、決めたこと、推定、未決を書き分けて一本ずつ書きます。design-cloud-architecture は、その二つの資料と指定されたプロバイダー（aws か gcp）から、編集できる構成図を先頭に置き、選んだ理由と比べた候補、障害時の振る舞い、費用の見込みを持つインフラ構成の資料を書きます。",
     "developerName": "NaoyaNakamori",
     "category": "Developer Tools",
     "capabilities": [
@@ -21,9 +21,9 @@
       "Write"
     ],
     "defaultPrompt": [
-      "要求・負荷・品質を整理してクラウド設計へつなげて。",
-      "この要求資料から品質シナリオを発見して。",
-      "根拠付きでクラウド構成案を比較しADRと図を作って。"
+      "この素材から要件の資料を作って。",
+      "この要件から、守る順位と測れる目標を持つ非機能要件を決めて。",
+      "要件と非機能要件から、AWS のインフラ構成を候補と比べて決めて。"
     ]
   },
   "metadata": {
