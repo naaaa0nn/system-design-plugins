@@ -43,11 +43,11 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2, result.stdout)
         self.assertIn(diagnosis, result.stderr)
 
-    def requirements(self) -> tuple[str, str, str]:
-        return (str(REQUIREMENTS), "requirements-discovery", str(self.root / "requirements-discovery.md"))
+    def requirements(self) -> tuple[str, str]:
+        return (str(REQUIREMENTS), str(self.root / "requirements-discovery.md"))
 
-    def nfr(self) -> tuple[str, str, str]:
-        return (str(REQUIREMENTS), "non-functional-requirements", str(self.root / "non-functional-requirements.md"))
+    def nfr(self) -> tuple[str, str]:
+        return (str(REQUIREMENTS), str(self.root / "non-functional-requirements.md"))
 
     def architecture(self) -> tuple[str, str]:
         return (str(ARCHITECTURE), str(self.root / "cloud-architecture.md"))
@@ -91,15 +91,13 @@ class CheckTests(unittest.TestCase):
         self.edit("cloud-architecture.md", "\n![構成図", "\n導入の一文。\n\n![構成図")
         self.assert_fail("題名のすぐ下", *self.architecture())
 
-    def test_nfr_without_leading_diagram(self):
-        self.edit("non-functional-requirements.md", "![守る順位。重複予約を残さないことが最優先で、予約の速さ、費用、通知の順に譲る](non-functional-requirements.assets/priority.drawio.svg)\n", "")
-        self.assert_fail("題名のすぐ下", *self.nfr())
+    def test_requirements_diagram_outside_assets(self):
+        shutil.copy(self.root / "cloud-architecture.assets/infrastructure.drawio.svg", self.root / "flow.drawio.svg")
+        self.edit("requirements-discovery.md", "## 前提にする制約", "![予約の流れ](flow.drawio.svg)\n\n## 前提にする制約")
+        self.assert_fail(".assets/ に無い", *self.requirements())
 
-    def test_requirements_need_no_leading_diagram(self):
-        self.assert_pass(*self.requirements())
-
-    def test_unknown_type(self):
-        self.assert_fail("usage", str(REQUIREMENTS), "workload-model", str(self.root / "requirements-discovery.md"))
+    def test_missing_argument(self):
+        self.assert_fail("usage", str(REQUIREMENTS))
 
 
 if __name__ == "__main__":
