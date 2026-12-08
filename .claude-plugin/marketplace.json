@@ -3,12 +3,12 @@
   "owner": {
     "name": "NaoyaNakamori"
   },
-  "description": "要求、利用負荷、品質要求からクラウドアーキテクチャを設計する単一package marketplace",
+  "description": "要件と非機能要件を根拠付きで書き、その資料からクラウドのインフラ構成を設計する単一 package の marketplace",
   "plugins": [
     {
       "name": "system-design",
       "source": "./plugins/system-design",
-      "description": "要求発見から根拠付きcloud設計までの4つの独立skillを提供する",
+      "description": "要件と非機能要件の資料を書く discover-requirements と、構成図つきのインフラ構成の資料を書く design-cloud-architecture の二つの skill を提供する",
       "version": "6.1.0"
     }
   ]
