@@ -1,6 +1,6 @@
 {
   "name": "system-design",
-  "version": "6.1.0",
+  "version": "6.2.0",
   "description": "要件と非機能要件を根拠付きで書き、その資料からクラウドのインフラ構成を設計する",
   "author": {
     "name": "NaoyaNakamori"
