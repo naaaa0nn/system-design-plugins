@@ -3,7 +3,7 @@
 
   python3 scripts/architecture.py <保存した資料の絶対パス>
 
-基準資料: write-doc の cloud-architecture 型の template にある「検査が読む目印」。見出しの文言は読まない。
+基準資料: assets/templates/cloud-architecture.md にある「検査が読む目印」。見出しの文言は読まない。
 入力: 保存した資料の絶対パス。
 合格述語: package 共有の document.check の述語（H1 と冒頭の本文と H2、Mermaid が無い、図のファイルが
   <資料名>.assets/ に実在し draw.io の定義を埋め込んでいる）に加え、題名のすぐ下に構成図がある。
